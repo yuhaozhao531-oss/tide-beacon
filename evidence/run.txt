@@ -1,0 +1,25 @@
+> node -v
+v25.9.0
+> node tests/replay.mjs
+Replay frames 303
+PASS: fall recovery, 72 tide offsets, all three beacons, deterministic win
+PASS: three checkpoints, locked exit, no double jump
+PASS: ordered collection, no duplicates, two 360-frame raft rides
+> python tests/browser.py msedge --save
+Windows 11 Python 3.14.4 Playwright 1.60.0
+msedge 159.0.4402.78
+PASS starter real-time render and initial state
+PASS real-time jump and landing
+PASS fall, pause, resume, button reset and audio toggle
+PASS keyboard six jumps, both raft rides, three lights, win, R reset
+PASS pointer six jumps, both raft rides, three lights, win, R reset
+PASS narrow layout and no uncaught errors
+> python tests/browser.py chrome
+Windows 11 Python 3.14.4 Playwright 1.60.0
+chrome 158.0.8127.108
+PASS starter real-time render and initial state
+PASS real-time jump and landing
+PASS fall, pause, resume, button reset and audio toggle
+PASS keyboard six jumps, both raft rides, three lights, win, R reset
+PASS pointer six jumps, both raft rides, three lights, win, R reset
+PASS narrow layout and no uncaught errors

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  />
+  <title>潮汐灯塔 · Tide Beacon</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse at 50% 20%, #193548, #091826 74%);
+      color: #f8edd4;
+      font:
+        15px/1.5 system-ui,
+        "Microsoft YaHei",
+        sans-serif;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+    }
+    main {
+      width: min(
+        96vw,
+        max(min(96vw, 520px), min(1220px, calc((100svh - 146px) * 1.92)))
+      );
+      padding: 16px 0;
+    }
+    header,
+    footer,
+    .keys {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    h1 {
+      font-size: clamp(20px, 3vw, 34px);
+      letter-spacing: 0.1em;
+      margin: 0;
+    }
+    small {
+      font-size: 11px;
+      color: #8ab7bd;
+      letter-spacing: 0.2em;
+    }
+    canvas {
+      width: 100%;
+      display: block;
+      aspect-ratio: 960/500;
+      border-radius: 16px;
+      margin: 17px 0;
+      box-shadow: 0 12px 50px #020e1a60;
+      touch-action: none;
+    }
+    button {
+      background: #123044;
+      border: 1px solid #335569;
+      color: #ffefcf;
+      padding: 10px 18px;
+      font: inherit;
+      border-radius: 10px;
+      touch-action: none;
+      user-select: none;
+      cursor: pointer;
+    }
+    button:active {
+      background: #426576;
+    }
+    #jump {
+      background: #ffd47d;
+      color: #182a36;
+      font-weight: bold;
+    }
+    .keys {
+      gap: 7px;
+    }
+    footer {
+      color: #aac9cc;
+      font-size: 14px;
+    }
+    #msg {
+      color: #ffdc91;
+    }
+    @media (max-width: 680px) {
+      footer {
+        justify-content: center;
+      }
+      header small {
+        display: none;
+      }
+      canvas {
+        margin: 9px 0;
+      }
+      button {
+        padding: 9px 15px;
+      }
+    }
+    button.active {
+      transform: translateY(2px);
+      filter: brightness(1.6);
+    }
+    @media (max-width: 680px), (max-height: 490px) {
+      button {
+        padding: 9px 10px;
+      }
+      footer span {
+        display: none;
+      }
+      footer,
+      .keys {
+        width: 100%;
+        justify-content: space-between;
+      }
+      main {
+        padding: 4px 0;
+      }
+      header {
+        gap: 5px;
+      }
+      #msg {
+        font-size: 12px;
+      }
+      canvas {
+        margin: 6px 0;
+      }
+    }
+    @media (max-height: 490px) {
+      main {
+        width: min(97vw, calc((100svh - 98px) * 1.92));
+      }
+      h1 {
+        font-size: 16px;
+      }
+      button {
+        padding: 5px 10px;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <h1>潮汐灯塔 <small>TIDE BEACON</small></h1>
+      <span id="msg" aria-live="polite">起始工程 · 待实现规则</span>
+    </header>
+    <canvas
+      width="1920"
+      height="1000"
+      aria-label="潮汐灯塔平台跳跃。方向键移动，空格跳跃，R 重置。"
+    ></canvas>
+    <footer>
+      <span>← → 或 A D 移动　空格跳跃　R 重来</span>
+      <div class="keys">
+        <button id="left" aria-label="向左">◀</button
+        ><button id="right" aria-label="向右">▶</button
+        ><button id="jump">跳跃</button><button id="pause">暂停</button
+        ><button id="sound">音效关</button><button id="reset">重来</button>
+      </div>
+    </footer>
+  </main>
+  <script src="level.js"></script>
+  <script src="rules.js"></script>
+  <script src="view.js"></script>
+  <script src="input.js"></script>
+</html>
