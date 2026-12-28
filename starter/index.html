@@ -1,167 +1,146 @@
 <!doctype html>
-<html lang="zh-CN">
-  <meta charset="utf-8" /><meta
-    name="viewport"
-    content="width=device-width, initial-scale=1"
-  />
-  <title>潮汐灯塔 · Tide Beacon</title>
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-    body {
-      margin: 0;
-      background: radial-gradient(ellipse at 50% 20%, #193548, #091826 74%);
-      color: #f8edd4;
-      font:
-        15px/1.5 system-ui,
-        "Microsoft YaHei",
-        sans-serif;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-    }
-    main {
-      width: min(
-        96vw,
-        max(min(96vw, 520px), min(1220px, calc((100svh - 146px) * 1.92)))
-      );
-      padding: 16px 0;
-    }
-    header,
-    footer,
-    .keys {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    h1 {
-      font-size: clamp(20px, 3vw, 34px);
-      letter-spacing: 0.1em;
-      margin: 0;
-    }
-    small {
-      font-size: 11px;
-      color: #8ab7bd;
-      letter-spacing: 0.2em;
-    }
-    canvas {
-      width: 100%;
-      display: block;
-      aspect-ratio: 960/500;
-      border-radius: 16px;
-      margin: 17px 0;
-      box-shadow: 0 12px 50px #020e1a60;
-      touch-action: none;
-    }
-    button {
-      background: #123044;
-      border: 1px solid #335569;
-      color: #ffefcf;
-      padding: 10px 18px;
-      font: inherit;
-      border-radius: 10px;
-      touch-action: none;
-      user-select: none;
-      cursor: pointer;
-    }
-    button:active {
-      background: #426576;
-    }
-    #jump {
-      background: #ffd47d;
-      color: #182a36;
-      font-weight: bold;
-    }
-    .keys {
-      gap: 7px;
-    }
-    footer {
-      color: #aac9cc;
-      font-size: 14px;
-    }
-    #msg {
-      color: #ffdc91;
-    }
-    @media (max-width: 680px) {
-      footer {
-        justify-content: center;
-      }
-      header small {
-        display: none;
-      }
-      canvas {
-        margin: 9px 0;
-      }
-      button {
-        padding: 9px 15px;
-      }
-    }
-    button.active {
-      transform: translateY(2px);
-      filter: brightness(1.6);
-    }
-    @media (max-width: 680px), (max-height: 490px) {
-      button {
-        padding: 9px 10px;
-      }
-      footer span {
-        display: none;
-      }
-      footer,
-      .keys {
-        width: 100%;
-        justify-content: space-between;
-      }
-      main {
-        padding: 4px 0;
-      }
-      header {
-        gap: 5px;
-      }
-      #msg {
-        font-size: 12px;
-      }
-      canvas {
-        margin: 6px 0;
-      }
-    }
-    @media (max-height: 490px) {
-      main {
-        width: min(97vw, calc((100svh - 98px) * 1.92));
-      }
-      h1 {
-        font-size: 16px;
-      }
-      button {
-        padding: 5px 10px;
-      }
-    }
-  </style>
-  <main>
-    <header>
-      <h1>潮汐灯塔 <small>TIDE BEACON</small></h1>
-      <span id="msg" aria-live="polite">起始工程 · 待实现规则</span>
-    </header>
-    <canvas
-      width="1920"
-      height="1000"
-      aria-label="潮汐灯塔平台跳跃。方向键移动，空格跳跃，R 重置。"
-    ></canvas>
-    <footer>
-      <span>← → 或 A D 移动　空格跳跃　R 重来</span>
-      <div class="keys">
-        <button id="left" aria-label="向左">◀</button
-        ><button id="right" aria-label="向右">▶</button
-        ><button id="jump">跳跃</button><button id="pause">暂停</button
-        ><button id="sound">音效关</button><button id="reset">重来</button>
-      </div>
-    </footer>
-  </main>
-  <script src="level.js"></script>
-  <script src="rules.js"></script>
-  <script src="view.js"></script>
-  <script src="input.js"></script>
+<html lang="zh-CN" data-starter>
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>潮汐灯塔 · Tide Beacon</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <symbol id="light" viewBox="0 0 24 24">
+          <path d="M5 8l7-5 7 5v1H5zM7 10v8h10v-8M6 21h12M12 3V1" />
+          <path class="bulb" d="M10 12h4v4h-4z" />
+        </symbol>
+        <symbol id="wave" viewBox="0 0 24 24">
+          <path
+            d="M2 12q2.5 3 5 0t5 0 5 0 5 0M2 18q2.5 3 5 0t5 0 5 0 5 0M2 6q2.5 3 5 0t5 0 5 0 5 0"
+          />
+        </symbol>
+        <symbol id="watch" viewBox="0 0 24 24">
+          <circle cx="12" cy="14" r="8" />
+          <path d="M10 2h4m-2 4V2m6 6 2-2m-8 4v4l3 1" />
+        </symbol>
+        <symbol id="replay" viewBox="0 0 24 24">
+          <path d="M3 4v6h6M3.4 10A9 9 0 1 1 4 16" />
+        </symbol>
+        <symbol id="arrow" viewBox="0 0 24 24">
+          <path d="M4 12h16m-7-7 7 7-7 7" />
+        </symbol>
+      </defs>
+    </svg>
+    <main>
+      <header>
+        <div class="brand">
+          <svg class="crest" viewBox="0 0 52 52" aria-hidden="true">
+            <clipPath id="sun"><circle cx="26" cy="26" r="24" /></clipPath>
+            <g clip-path="url(#sun)">
+              <rect width="52" height="52" fill="#ffcc76" />
+              <path fill="#fff2bb" d="M0 9l26 11L0 23zm52 0L26 20l26 3z" />
+              <path
+                fill="#122b40"
+                d="M25 13V9h2v4l7 5H18zM20 18h12v6h2v2H18v-2h2zm1 8h10l3 16H18z"
+              />
+              <path fill="#ffdb87" d="M23 19h6v4h-6zm-1 8h8l.7 3-9.5 3z" />
+              <path fill="#122b40" d="M0 35q8-4 15 1t15 1 22-2v18H0" />
+              <path
+                fill="none"
+                stroke="#7ececa"
+                stroke-width="2.4"
+                d="M2 42q9-5 17 0t16 0 16 0"
+              />
+            </g>
+          </svg>
+          <h1>潮汐灯塔<small>TIDE BEACON</small></h1>
+        </div>
+        <div class="tools">
+          <button
+            id="sound"
+            aria-label="音效"
+            aria-pressed="false"
+            title="音效 (M)"
+          >
+            <svg viewBox="0 0 24 24">
+              <path d="M3 9h4l5-5v16l-5-5H3z" />
+              <path class="off" d="m16 10 5 5m-5 0 5-5" />
+              <path class="on" d="M16 8q4 4 0 8m3-11q7 7 0 14" />
+            </svg>
+          </button>
+          <button
+            id="pause"
+            aria-label="暂停"
+            aria-pressed="false"
+            title="暂停 (P)"
+          >
+            <svg viewBox="0 0 24 24">
+              <path class="off" d="M8 5v14m8-14v14" stroke-width="3.6" />
+              <path class="on" d="M7 4v16l12-8z" fill="currentColor" />
+            </svg>
+          </button>
+          <button id="reset" aria-label="重来" title="重来 (R)">
+            <svg><use href="#replay" /></svg>
+          </button>
+        </div>
+      </header>
+      <section class="game" aria-label="守灯人航程">
+        <canvas
+          width="1920"
+          height="1000"
+          aria-label="左右移动，空格跳跃。依次点亮三座信标并登塔。"
+        ></canvas>
+        <div class="hud">
+          <span class="lights" aria-label="已点亮 0 座信标">
+            <svg><use href="#light" /></svg><svg><use href="#light" /></svg
+            ><svg><use href="#light" /></svg>
+          </span>
+          <span title="落水次数"
+            ><svg><use href="#wave" /></svg><b id="falls">0</b></span
+          >
+          <span title="本局用时"
+            ><svg><use href="#watch" /></svg><b id="time">00:00</b></span
+          >
+        </div>
+        <div class="tip" role="status">
+          <span id="msg">起始工程 · 请补全 rules.js</span>
+        </div>
+        <div class="shade" hidden>
+          <div class="panel">
+            <div class="ornament">
+              <svg><use href="#light" /></svg>
+            </div>
+            <h2 id="headline"></h2>
+            <div id="summary"></div>
+            <button id="again" class="accent"></button>
+          </div>
+        </div>
+      </section>
+      <footer>
+        <div class="guide">
+          <span><kbd>←</kbd><kbd>→</kbd> 移动</span>
+          <span><kbd>空格</kbd> 跳跃</span>
+          <span><kbd>R</kbd> 重来</span>
+        </div>
+        <div class="keys">
+          <button id="left" aria-label="向左">
+            <svg><use href="#arrow" /></svg>
+          </button>
+          <button id="right" aria-label="向右">
+            <svg><use href="#arrow" /></svg>
+          </button>
+          <button id="jump" class="accent">
+            <svg><use href="#arrow" /></svg>跳跃
+          </button>
+        </div>
+      </footer>
+    </main>
+    <script src="level.js"></script>
+    <script src="rules.js"></script>
+    <script src="view.js"></script>
+    <script src="overlay.js"></script>
+    <script src="input.js"></script>
+  </body>
 </html>

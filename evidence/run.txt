@@ -1,25 +1,36 @@
 > node -v
 v25.9.0
-> node tests/replay.mjs
-Replay frames 303
-PASS: fall recovery, 72 tide offsets, all three beacons, deterministic win
-PASS: three checkpoints, locked exit, no double jump
-PASS: ordered collection, no duplicates, two 360-frame raft rides
+> node tests/replay.mjs --sweep
+Replay frames (first / min / max): 554 317 614
+PASS: 72 start offsets, six landings, three lights, zero falls, deterministic wins
+PASS: all 1200 start frames in the 20-second joint cycle
+PASS B/C: bounds, no double jump, one-way platform collisions
+PASS C: both rafts move and carry the player for 360 frames each
+PASS D/E/F: order and radius, start + three checkpoints, locked exit, win freeze
+PASS C: mistimed vs. timed jumps on both rafts, descending lift, jump buffer
+PASS C: full-speed edge and grace jumps cannot skip either raft
+PASS C: rightward jump from rest at left edge of each suggested zone
 > python tests/browser.py msedge --save
 Windows 11 Python 3.14.4 Playwright 1.60.0
 msedge 159.0.4402.78
-PASS starter real-time render and initial state
-PASS real-time jump and landing
-PASS fall, pause, resume, button reset and audio toggle
-PASS keyboard six jumps, both raft rides, three lights, win, R reset
-PASS pointer six jumps, both raft rides, three lights, win, R reset
-PASS narrow layout and no uncaught errors
+PASS A: independent starter loads offline
+PASS A/C: real-time jump and landing
+PASS B/E/G: audio toggle, first fall and start recovery, reset button
+PASS B/G: opposite keys, blur clears input, pause/resume and mid-air restart
+PASS B: touch cancellation
+PASS B-G: keyboard, six jumps, both raft rides, 0 checkpoint recoveries, three lights, win freeze and restart
+PASS B-G: touch, six jumps, both raft rides, 3 checkpoint recoveries, three lights, win freeze and restart
+PASS screen-only route: fixed inputs, zero falls, under 12 s
+PASS narrow layout, no uncaught errors
 > python tests/browser.py chrome
 Windows 11 Python 3.14.4 Playwright 1.60.0
 chrome 158.0.8127.108
-PASS starter real-time render and initial state
-PASS real-time jump and landing
-PASS fall, pause, resume, button reset and audio toggle
-PASS keyboard six jumps, both raft rides, three lights, win, R reset
-PASS pointer six jumps, both raft rides, three lights, win, R reset
-PASS narrow layout and no uncaught errors
+PASS A: independent starter loads offline
+PASS A/C: real-time jump and landing
+PASS B/E/G: audio toggle, first fall and start recovery, reset button
+PASS B/G: opposite keys, blur clears input, pause/resume and mid-air restart
+PASS B: touch cancellation
+PASS B-G: keyboard, six jumps, both raft rides, 0 checkpoint recoveries, three lights, win freeze and restart
+PASS B-G: touch, six jumps, both raft rides, 3 checkpoint recoveries, three lights, win freeze and restart
+PASS screen-only route: fixed inputs, zero falls, under 12 s
+PASS narrow layout, no uncaught errors
